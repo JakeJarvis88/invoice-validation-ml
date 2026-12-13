@@ -14,6 +14,7 @@ Final project for my AI in Business course. This repo holds the code, data, and 
 | --- | --- |
 | `src/train_models.py` | Generates the synthetic dataset, trains and evaluates all models, saves results |
 | `src/make_charts.py` | Builds the four result charts from the saved results |
+| `src/threshold_analysis.py` | Cross-validated threshold comparison and trade-off chart (Table 2 / Figure 2 in the paper) |
 | `data/synthetic_invoice_lines.csv` | 4,800 synthetic invoice lines (14 features + `qc_flagged` label) |
 | `results/results.json` | All metrics, confusion matrices, and feature importances |
 | `results/curves.json` | Precision-recall curve points for each model |
@@ -25,6 +26,7 @@ Final project for my AI in Business course. This repo holds the code, data, and 
 pip install -r requirements.txt
 python src/train_models.py   # creates data/ and results/
 python src/make_charts.py    # creates figures/
+python src/threshold_analysis.py  # threshold table + chart
 ```
 
 The random seed is fixed (42), so the dataset and results reproduce exactly.
@@ -55,6 +57,8 @@ The data also includes legitimate exceptions that look like errors (approved cro
 The threshold was chosen by maximizing F2 (recall weighted twice as heavily as precision) with 5-fold cross-validation on the training data only.
 
 ![Model comparison](figures/1_model_comparison.png)
+
+![Threshold trade-off](figures/5_threshold_tradeoff.png)
 
 ![Confusion matrix of the final model](figures/3_confusion_matrix_final_model.png)
 
