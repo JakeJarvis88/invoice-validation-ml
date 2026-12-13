@@ -1,0 +1,46 @@
+{
+  "test_lines": 1200,
+  "test_errors": 100,
+  "comparisons": [
+    {
+      "method": "Rules checklist (5 checks)",
+      "lines_flagged": 299,
+      "errors_caught": 73,
+      "precision": 0.244,
+      "rf_errors_caught_reviewing_same_number_of_lines": 78,
+      "rf_precision_same_number_of_lines": 0.261,
+      "error_overlap_same_workload": {
+        "both": 66,
+        "rf_only": 12,
+        "rules_only": 7,
+        "neither": 15
+      }
+    },
+    {
+      "method": "Rules checklist + hours >10% over 6-mo avg",
+      "lines_flagged": 356,
+      "errors_caught": 82,
+      "precision": 0.23,
+      "rf_errors_caught_reviewing_same_number_of_lines": 79,
+      "rf_precision_same_number_of_lines": 0.222,
+      "error_overlap_same_workload": {
+        "both": 76,
+        "rf_only": 3,
+        "rules_only": 6,
+        "neither": 15
+      }
+    }
+  ],
+  "random_forest_threshold_0.25": {
+    "lines_flagged": 168,
+    "errors_caught": 68,
+    "error_rate_flagged": 0.405,
+    "error_rate_not_flagged": 0.031
+  },
+  "tree_count_cv_pr_auc": {
+    "100": 0.556,
+    "200": 0.561,
+    "400": 0.564,
+    "800": 0.57
+  }
+}
